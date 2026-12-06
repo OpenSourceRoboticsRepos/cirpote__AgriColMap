@@ -84,7 +84,8 @@ The rows 4/5 in-plane yaw errors are comparable to the paper's rotation figures.
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/RAL/2019/repos/cirpote__AgriColMap
+git clone --recurse-submodules -b osrr-replication https://github.com/OpenSourceRoboticsRepos/cirpote__AgriColMap.git
+cd cirpote__AgriColMap
 docker build --progress=plain -t osrr/cirpote__agricolmap:demo .
 docker run --rm --name osrr_agricolmap osrr/cirpote__agricolmap:demo            # downloads data, 3 rows x 3 trials (~10 min)
 # reuse extracted data / keep result files, fewer runs:
