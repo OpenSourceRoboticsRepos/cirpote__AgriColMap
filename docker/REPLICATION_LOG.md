@@ -4,23 +4,23 @@ year: 2019
 repo: cirpote__AgriColMap
 url: https://github.com/cirpote/AgriColMap
 commit: 3aa9c1d
-paper: AgriColMap: Aerial-Ground Collaborative 3D Mapping for Precision Farming
+paper: "AgriColMap: Aerial-Ground Collaborative 3D Mapping for Precision Farming"
 languages: C++, MATLAB (evaluation scripts only)
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/fetch_data.sh, docker/evaluate.py, docker/registration_node_headless.cpp, docker/params/aligner_soybean_params_row{3,4,5}_headless.yaml
 base_image: ubuntu:18.04
-gpu_required: no
+gpu_required: "no"
 data: downloaded Soybean dataset (Soybean-AgriColMap.tar.xz from Google Drive, 203 MB; UAV map + UGV rows 3/4/5 + offsets)
 demo: registers UGV soybean rows 3/4/5 onto the UAV map from a perturbed initial guess (10% scale, 1 m, 5 deg; 3 trials per row) and compares each result with the ground-truth affine transform
 run_command: docker build --progress=plain -t osrr/cirpote__agricolmap:demo . && docker run --rm --name osrr_agricolmap osrr/cirpote__agricolmap:demo
 result: partial
-result_detail: Soybean, noise 10%/1 m/5 deg, 9 registrations (32-73 s each): rows 4 and 5 6/6 within the paper criterion (e_t 0.012-0.038 m, e_R 0.9-4.9 deg, e_s 0.3-2.2 %); row 3 0/3 (e_t 0.02-0.03 m, but residual in-plane yaw 5.6-6.5 deg); RESULT: PASS (6/9); paper reports almost 100% success up to 25% scale error
+result_detail: "Soybean, noise 10%/1 m/5 deg, 9 registrations (32-73 s each): rows 4 and 5 6/6 within the paper criterion (e_t 0.012-0.038 m, e_R 0.9-4.9 deg, e_s 0.3-2.2 %); row 3 0/3 (e_t 0.02-0.03 m, but residual in-plane yaw 5.6-6.5 deg); RESULT: PASS (6/9); paper reports almost 100% success up to 25% scale error"
 fixes: opencv_contrib xfeatures2d (DAISY) missing in Ubuntu 18.04 packages -> OpenCV 3.4.16+contrib from source; empty srrg_core submodule -> cloned at pinned commit 5c6ae0b; registration_node blocks in PCL viewer and cv::imshow -> headless node copy + yaml copies with show_dpf_correspondences false; params/output/results dirs created; Google Drive confirm URL for the dataset; evaluation ported from compute_errors.m with yaw-noise compensation sign corrected
 image_size: 1.96 GB
 build_minutes: 10
 work_minutes: 50
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
